@@ -170,6 +170,22 @@
             margin: 6px 0;
         }
 
+        .download-fallback {
+            margin-top: 12px;
+            border-top: 1px solid var(--borda-comum);
+            padding-top: 10px;
+        }
+
+        .download-fallback summary {
+            cursor: pointer;
+            color: var(--azul-arch);
+            font-weight: bold;
+        }
+
+        .download-fallback .step {
+            margin-top: 8px;
+        }
+
         .download-steps code {
             background-color: var(--bg-principal);
             border: 1px solid var(--borda-comum);
@@ -301,32 +317,34 @@
         <p>A edição definitiva em Hyprland.</p>
         <br><br>
      
-        <button class="btn-download" id="downloadAll" type="button">Baixar ticoOS.ISO (2 partes)</button>
-        <div class="download-status" id="downloadStatus" role="status"></div>
+        <a class="btn-download" href="https://archive.org/download/ticoos-beta-v0-1-1/ticoOS-BETA-v0.1.1-x86_64.iso" download>
+            Baixar ticoOS.ISO (3,2 GB)
+        </a>
         <div class="download-alt">
-            Se apenas uma parte baixar:
-            <a href="https://github.com/ticoOS/ticoOS.github.io/releases/download/iso-v0.1.1/ticoOS-BETA-v0.1.1-x86_64.iso.part1" download rel="noopener">Parte 1 (1,8 GB)</a>
+            <a href="https://archive.org/details/ticoos-beta-v0-1-1" target="_blank" rel="noopener">Página no Internet Archive</a>
             &middot;
+            Espelho no GitHub:
+            <a href="https://github.com/ticoOS/ticoOS.github.io/releases/download/iso-v0.1.1/ticoOS-BETA-v0.1.1-x86_64.iso.part1" download rel="noopener">Parte 1 (1,8 GB)</a>
+            +
             <a href="https://github.com/ticoOS/ticoOS.github.io/releases/download/iso-v0.1.1/ticoOS-BETA-v0.1.1-x86_64.iso.part2" download rel="noopener">Parte 2 (1,5 GB)</a>
         </div>
 
         <div class="download-steps">
-            <div class="step"><strong>1.</strong> Clique no botão acima para baixar as duas partes. Se o navegador perguntar, permita downloads múltiplos.</div>
-            <div class="step"><strong>2.</strong> Abra o <strong>Terminal</strong> (Linux/macOS) ou o <strong>Prompt de Comando</strong> (Windows):
-                <br>&bull; <strong>Windows:</strong> aperte a tecla Windows, digite <code>cmd</code> e aperte Enter.
-                <br>&bull; <strong>Linux:</strong> aperte <code>Ctrl + Alt + T</code>.
-                <br>&bull; <strong>macOS:</strong> aperte <code>Command + Espaço</code>, digite <code>Terminal</code> e aperte Enter.
+            <div class="step"><strong>1.</strong> Clique no botão acima para baixar o ISO completo (3,2 GB). O download é feito pelo Internet Archive.</div>
+            <div class="step"><strong>2.</strong> Opcional: confira o SHA256 do arquivo baixado:
+                <br>&bull; <strong>Linux:</strong> <code>sha256sum ticoOS-BETA-v0.1.1-x86_64.iso</code>
+                <br>&bull; <strong>macOS:</strong> <code>shasum -a 256 ticoOS-BETA-v0.1.1-x86_64.iso</code>
+                <br>&bull; <strong>Windows:</strong> <code>certutil -hashfile ticoOS-BETA-v0.1.1-x86_64.iso SHA256</code>
+                <br>O resultado deve ser:<br><code>a420b2c39acb0e026fffdba7dfce964c2e5982bb3e5d3b565cb3f8e6e9a1e999</code>
             </div>
-            <div class="step"><strong>3.</strong> No terminal, entre na pasta onde os arquivos foram baixados:
-                <br>&bull; <strong>Linux/macOS:</strong> <code>cd ~/Downloads</code>
-                <br>&bull; <strong>Windows:</strong> <code>cd %USERPROFILE%\Downloads</code>
-            </div>
-            <div class="step"><strong>4.</strong> Cole o comando abaixo no terminal e aperte Enter para juntar as duas partes:
-                <br>&bull; <strong>Linux/macOS:</strong> <code>cat ticoOS-BETA-v0.1.1-x86_64.iso.part1 ticoOS-BETA-v0.1.1-x86_64.iso.part2 &gt; ticoOS-BETA-v0.1.1-x86_64.iso</code>
-                <br>&bull; <strong>Windows:</strong> <code>copy /b ticoOS-BETA-v0.1.1-x86_64.iso.part1+ticoOS-BETA-v0.1.1-x86_64.iso.part2 ticoOS-BETA-v0.1.1-x86_64.iso</code>
-            </div>
-            <div class="step"><strong>5.</strong> O arquivo <code>ticoOS-BETA-v0.1.1-x86_64.iso</code> vai aparecer na mesma pasta. Opcional: confira o SHA256 do ISO final:<br><code>a420b2c39acb0e026fffdba7dfce964c2e5982bb3e5d3b565cb3f8e6e9a1e999</code></div>
-            <div class="step"><a href="https://github.com/ticoOS/ticoOS.github.io/releases/download/iso-v0.1.1/SHA256SUMS" target="_blank" rel="noopener">Ver checksums das partes</a></div>
+            <div class="step"><strong>3.</strong> Grave o ISO em um pendrive com <a href="https://www.ventoy.net/" target="_blank" rel="noopener">Ventoy</a>, <a href="https://rufus.ie/" target="_blank" rel="noopener">Rufus</a> ou <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a> e dê boot por ele.</div>
+            <details class="download-fallback">
+                <summary>Se o link do Internet Archive falhar, use o espelho no GitHub</summary>
+                <div class="step">Baixe as duas partes acima e junte com:</div>
+                <div class="step">&bull; <strong>Linux/macOS:</strong> <code>cat ticoOS-BETA-v0.1.1-x86_64.iso.part1 ticoOS-BETA-v0.1.1-x86_64.iso.part2 &gt; ticoOS-BETA-v0.1.1-x86_64.iso</code></div>
+                <div class="step">&bull; <strong>Windows:</strong> <code>copy /b ticoOS-BETA-v0.1.1-x86_64.iso.part1+ticoOS-BETA-v0.1.1-x86_64.iso.part2 ticoOS-BETA-v0.1.1-x86_64.iso</code></div>
+                <div class="step"><a href="https://github.com/ticoOS/ticoOS.github.io/releases/download/iso-v0.1.1/SHA256SUMS" target="_blank" rel="noopener">Ver checksums das partes</a></div>
+            </details>
         </div>
         <br>
         <!-- LINK DO DISCORD DA TICO.CO -->
@@ -386,27 +404,6 @@
             }
         });
 
-        const downloadParts = [
-            "https://github.com/ticoOS/ticoOS.github.io/releases/download/iso-v0.1.1/ticoOS-BETA-v0.1.1-x86_64.iso.part1",
-            "https://github.com/ticoOS/ticoOS.github.io/releases/download/iso-v0.1.1/ticoOS-BETA-v0.1.1-x86_64.iso.part2"
-        ];
-
-        function startDownload(url) {
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "";
-            link.rel = "noopener";
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-        }
-
-        document.getElementById("downloadAll").addEventListener("click", () => {
-            const status = document.getElementById("downloadStatus");
-            status.textContent = "Iniciando as 2 partes... Se o navegador bloquear a segunda, clique em Parte 2 abaixo.";
-            startDownload(downloadParts[0]);
-            setTimeout(() => startDownload(downloadParts[1]), 1200);
-        });
     </script>
 
 </body>
